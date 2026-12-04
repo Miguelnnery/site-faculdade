@@ -1271,3 +1271,119 @@ html[data-contraste="alto"] .assento { border-top-color: #fff !important; }
   }
 }
 */
+
+
+/* ==========================================================
+   BLOCO EXTRA: login, cadastro e recuperação de senha
+   ========================================================== */
+
+.topo__acoes .btn { white-space: nowrap; }
+
+input[type="password"] {
+  width: 100%;
+  min-height: 46px;
+  margin-top: 0.4rem;
+  padding: 0.65rem 0.9rem;
+  border: 2px solid var(--borda);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--texto);
+  font: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+input[type="password"]:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+/* Janela (dialog) */
+.dialogo {
+  width: min(440px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  overflow-y: auto;
+  border: 2px solid var(--acento);
+  border-radius: var(--raio-grande);
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: var(--sombra);
+}
+.dialogo[open] { animation: aparecer 0.3s ease; }
+.dialogo::backdrop {
+  background: rgba(10, 4, 6, 0.7);
+  backdrop-filter: blur(3px);
+}
+body:has(dialog[open]) { overflow: hidden; }
+
+.dialogo__caixa { position: relative; padding: 2rem 1.75rem 1.75rem; }
+
+.dialogo__fechar {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--borda);
+  border-radius: 50%;
+  background: var(--bg-alt);
+  color: var(--texto);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.dialogo__fechar:hover { border-color: var(--acento); }
+
+.dialogo__titulo { margin-right: 3rem; font-size: 1.8rem; }
+.dialogo__sub { color: var(--texto-suave); }
+.dialogo__enviar { width: 100%; margin-top: 0.5rem; }
+
+.dialogo__links {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borda);
+}
+
+/* Botão com cara de link */
+.link-botao {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link-botao:hover { text-decoration-thickness: 2px; }
+
+/* Campo de senha com botão "Mostrar" */
+.campo__senha { position: relative; }
+.campo__senha input { padding-right: 5.5rem; }
+.campo__ver {
+  position: absolute;
+  top: calc(0.4rem + 3px);
+  right: 4px;
+  min-width: 44px;
+  height: 40px;
+  padding: 0 0.8rem;
+  border: 0;
+  border-radius: 9px;
+  background: var(--bg-alt);
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.campo__ver:hover { color: var(--acento); }
+
+@media (max-width: 600px) {
+  .topo__acoes .btn--pequeno { padding-inline: 0.8rem; font-size: 0.85rem; }
+  .dialogo__caixa { padding: 1.75rem 1.25rem 1.25rem; }
+}

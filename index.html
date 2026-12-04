@@ -543,6 +543,110 @@
     </div>
   </footer>
 
+  <!-- ========== LOGIN / CADASTRO / RECUPERAR SENHA ========== -->
+  <p class="visualmente-oculto" id="login-aviso" role="status" aria-live="polite"></p>
+
+  <dialog class="dialogo" id="dialogo-login" aria-label="Acesso à conta">
+    <div class="dialogo__caixa">
+      <button class="dialogo__fechar" id="dl-fechar" type="button" aria-label="Fechar janela">✕</button>
+
+      <!-- ===== TELA: ENTRAR ===== -->
+      <section data-vista="login">
+        <h2 class="dialogo__titulo">Entrar</h2>
+        <p class="dialogo__sub">Acesse sua conta para reservar seus assentos.</p>
+
+        <form id="form-login" novalidate>
+          <div class="campo">
+            <label for="lg-nome">Nome</label>
+            <input type="text" id="lg-nome" name="nome" autocomplete="username" required
+                   aria-describedby="lg-nome-erro">
+            <p class="campo__erro" id="lg-nome-erro" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="lg-senha">Senha</label>
+            <div class="campo__senha">
+              <input type="password" id="lg-senha" name="senha" autocomplete="current-password" required
+                     aria-describedby="lg-senha-erro">
+              <button type="button" class="campo__ver" data-alvo="lg-senha" aria-pressed="false">Mostrar</button>
+            </div>
+            <p class="campo__erro" id="lg-senha-erro" hidden></p>
+          </div>
+
+          <button type="submit" class="btn btn--primario dialogo__enviar">Entrar</button>
+          <p class="form__status" id="lg-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="dialogo__links">
+          <button type="button" class="link-botao" data-ir="recuperar">Esqueci minha senha</button>
+          <button type="button" class="link-botao" data-ir="cadastro">Não tenho conta: criar agora</button>
+        </div>
+      </section>
+
+      <!-- ===== TELA: CRIAR CONTA ===== -->
+      <section data-vista="cadastro" hidden>
+        <h2 class="dialogo__titulo">Criar conta</h2>
+        <p class="dialogo__sub">Preencha os dados abaixo. Leva menos de um minuto.</p>
+
+        <form id="form-cadastro" novalidate>
+          <div class="campo">
+            <label for="cd-nome">Nome</label>
+            <input type="text" id="cd-nome" name="nome" autocomplete="name" required
+                   aria-describedby="cd-nome-erro">
+            <p class="campo__erro" id="cd-nome-erro" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="cd-email">E-mail</label>
+            <input type="email" id="cd-email" name="email" autocomplete="email" required
+                   aria-describedby="cd-email-erro">
+            <p class="campo__erro" id="cd-email-erro" hidden></p>
+          </div>
+
+          <div class="campo">
+            <label for="cd-senha">Senha (mínimo de 8 caracteres)</label>
+            <div class="campo__senha">
+              <input type="password" id="cd-senha" name="senha" autocomplete="new-password" required
+                     minlength="8" aria-describedby="cd-senha-erro">
+              <button type="button" class="campo__ver" data-alvo="cd-senha" aria-pressed="false">Mostrar</button>
+            </div>
+            <p class="campo__erro" id="cd-senha-erro" hidden></p>
+          </div>
+
+          <button type="submit" class="btn btn--primario dialogo__enviar">Criar conta</button>
+          <p class="form__status" id="cd-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="dialogo__links">
+          <button type="button" class="link-botao" data-ir="login">Já tenho conta: entrar</button>
+        </div>
+      </section>
+
+      <!-- ===== TELA: ESQUECI MINHA SENHA ===== -->
+      <section data-vista="recuperar" hidden>
+        <h2 class="dialogo__titulo">Esqueci minha senha</h2>
+        <p class="dialogo__sub">Informe o e-mail da sua conta e enviaremos um link para criar uma nova senha.</p>
+
+        <form id="form-recuperar" novalidate>
+          <div class="campo">
+            <label for="rc-email">E-mail</label>
+            <input type="email" id="rc-email" name="email" autocomplete="email" required
+                   aria-describedby="rc-email-erro">
+            <p class="campo__erro" id="rc-email-erro" hidden></p>
+          </div>
+
+          <button type="submit" class="btn btn--primario dialogo__enviar">Enviar link</button>
+          <p class="form__status" id="rc-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="dialogo__links">
+          <button type="button" class="link-botao" data-ir="login">← Voltar para entrar</button>
+        </div>
+      </section>
+
+    </div>
+  </dialog>
+
   <script src="script.js" defer></script>
 </body>
 </html>
