@@ -860,6 +860,11 @@
       (okNome ? senha : nome).focus();
       return;
     }
+        usuario = nome.value.trim();
+    btnEntrar.textContent = 'Sair (' + usuario + ')';
+    btnEntrar.removeAttribute('aria-haspopup');
+    dialogo.close();
+    anunciar('Bem-vindo(a), ' + usuario + '! Você entrou na conta.');
 
   });
 
@@ -898,5 +903,8 @@
       email.focus();
       return;
     }
+        setStatus(status,
+      'Se existir uma conta com este e-mail, enviamos um link para criar uma nova senha. Confira também a caixa de spam.',
+      'sucesso');
   });
 })();
