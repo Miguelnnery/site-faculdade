@@ -1,6 +1,6 @@
 # Cortina Vermelha
 
-##Site desenvolvido como projeto final da matéria Desenvolvimento de Interfaces. 
+## Site desenvolvido como projeto final da matéria Desenvolvimento de Interfaces. 
 
 ### O Site simula uma companhia de teatro que tem a sua bilheteria online.
 
