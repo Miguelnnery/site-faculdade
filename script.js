@@ -744,3 +744,159 @@
   });
 
 })();
+/* ==========================================================
+   LOGIN / CADASTRO / RECUPERAR SENHA
+   ========================================================== */
+(function () {
+  const dialogo = document.getElementById('dialogo-login');
+  const btnEntrar = document.getElementById('btn-entrar');
+  if (!dialogo || !btnEntrar) return;
+
+  const aviso = document.getElementById('login-aviso');
+  const vistas = dialogo.querySelectorAll('[data-vista]');
+  const formLogin = document.getElementById('form-login');
+  const formCadastro = document.getElementById('form-cadastro');
+  const formRecuperar = document.getElementById('form-recuperar');
+  const reEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  let usuario = null;      // só o nome, em memória
+  let ultimoFoco = null;
+
+  /* ----- Auxiliares ----- */
+  function setErro(campo, msg) {
+    const erro = document.getElementById(campo.id + '-erro');
+    if (msg) {
+      campo.setAttribute('aria-invalid', 'true');
+      erro.textContent = msg;
+      erro.hidden = false;
+    } else {
+      campo.removeAttribute('aria-invalid');
+      erro.textContent = '';
+      erro.hidden = true;
+    }
+    return !msg;
+  }
+
+  function setStatus(el, msg, tipo) {
+    el.textContent = msg || '';
+    el.className = 'form__status' + (tipo ? ' is-' + tipo : '');
+  }
+
+  function limparTudo() {
+    dialogo.querySelectorAll('form').forEach(function (f) {
+      f.reset();
+      f.querySelectorAll('input').forEach(function (i) { setErro(i, ''); });
+      setStatus(f.querySelector('.form__status'), '');
+    });
+    dialogo.querySelectorAll('.campo__ver').forEach(function (b) {
+      document.getElementById(b.dataset.alvo).type = 'password';
+      b.textContent = 'Mostrar';
+      b.setAttribute('aria-pressed', 'false');
+    });
+  }
+
+  function mostrarVista(nome) {
+    limparTudo();
+    vistas.forEach(function (v) { v.hidden = v.dataset.vista !== nome; });
+    const campo = dialogo.querySelector('[data-vista="' + nome + '"] input');
+    if (campo) campo.focus();
+  }
+
+  function anunciar(msg) { aviso.textContent = msg; }
+
+  /* ----- Abrir e fechar ----- */
+  function abrir() {
+    ultimoFoco = document.activeElement;
+    mostrarVista('login');
+    dialogo.showModal();
+  }
+
+  function sair() {
+    usuario = null;
+    btnEntrar.textContent = 'Entrar';
+    btnEntrar.setAttribute('aria-haspopup', 'dialog');
+    anunciar('Você saiu da conta.');
+  }
+
+  btnEntrar.addEventListener('click', function () {
+    if (usuario) sair(); else abrir();
+  });
+
+  document.getElementById('dl-fechar').addEventListener('click', function () { dialogo.close(); });
+
+  // Clicar fora da caixa (no fundo escurecido) fecha a janela
+  dialogo.addEventListener('click', function (e) {
+    if (e.target === dialogo) dialogo.close();
+  });
+
+  dialogo.addEventListener('close', function () {
+    if (ultimoFoco && document.contains(ultimoFoco)) ultimoFoco.focus();
+  });
+
+  /* ----- Trocar de tela e mostrar/ocultar senha ----- */
+  dialogo.addEventListener('click', function (e) {
+    const ir = e.target.closest('[data-ir]');
+    if (ir) { mostrarVista(ir.dataset.ir); return; }
+
+    const ver = e.target.closest('.campo__ver');
+    if (ver) {
+      const input = document.getElementById(ver.dataset.alvo);
+      const mostrar = input.type === 'password';
+      input.type = mostrar ? 'text' : 'password';
+      ver.textContent = mostrar ? 'Ocultar' : 'Mostrar';
+      ver.setAttribute('aria-pressed', String(mostrar));
+    }
+  });
+
+  /* ----- ENTRAR ----- */
+  formLogin.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const nome = formLogin.elements.nome;
+    const senha = formLogin.elements.senha;
+
+    const okNome = setErro(nome, nome.value.trim().length < 2 ? 'Informe o seu nome.' : '');
+    const okSenha = setErro(senha, !senha.value ? 'Informe a sua senha.' : '');
+    if (!okNome || !okSenha) {
+      (okNome ? senha : nome).focus();
+      return;
+    }
+
+  });
+
+  /* ----- CRIAR CONTA ----- */
+  formCadastro.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const nome = formCadastro.elements.nome;
+    const email = formCadastro.elements.email;
+    const senha = formCadastro.elements.senha;
+
+    const resultados = [
+      setErro(nome, nome.value.trim().length < 2 ? 'Informe o seu nome.' : ''),
+      setErro(email, !reEmail.test(email.value.trim()) ? 'Informe um e-mail válido, como nome@exemplo.com.' : ''),
+      setErro(senha, senha.value.length < 8 ? 'A senha precisa ter pelo menos 8 caracteres.' : '')
+    ];
+    const campos = [nome, email, senha];
+    const primeiroErro = resultados.indexOf(false);
+    if (primeiroErro !== -1) { campos[primeiroErro].focus(); return; }
+
+    // SIMULAÇÃO: aqui entraria o envio dos dados ao servidor
+    const nomeCriado = nome.value.trim();
+    mostrarVista('login');
+    formLogin.elements.nome.value = nomeCriado;
+    formLogin.elements.senha.focus();
+    setStatus(document.getElementById('lg-status'),
+      'Conta criada com sucesso! Digite sua senha para entrar.', 'sucesso');
+  });
+
+  /* ----- ESQUECI MINHA SENHA ----- */
+  formRecuperar.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const email = formRecuperar.elements.email;
+    const status = document.getElementById('rc-status');
+
+    if (!setErro(email, !reEmail.test(email.value.trim()) ? 'Informe um e-mail válido, como nome@exemplo.com.' : '')) {
+      email.focus();
+      return;
+    }
+  });
+})();
